@@ -1,0 +1,598 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #e8e8e8;
+            line-height: 1.6;
+            background: #1a1a1a;
+        }
+
+        /* Header Styles */
+        header {
+            background: #2a2a2a;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #c9514f;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: #c9514f;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #b8b8b8;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #c9514f;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: #2a2a2a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            min-width: 200px;
+            top: 100%;
+            left: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #3a3a3a;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 12px 20px;
+            color: #e8e8e8;
+        }
+
+        .dropdown-content a:hover {
+            background: #3a3a3a;
+            color: #c9514f;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #e8e8e8;
+        }
+
+        /* Banner Section */
+        .banner {
+            margin-top: 80px;
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .banner-content h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .banner-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 5%;
+            background: #222222;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #2a2a2a;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #3a3a3a;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(201, 81, 79, 0.3);
+            border-color: #c9514f;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: #c9514f;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .service-card h4 {
+            color: #c9514f;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: #b8b8b8;
+        }
+
+        /* College Courses Section */
+        .courses {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #1a1a1a;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-heading h2 {
+            color: #c9514f;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-heading p {
+            color: #b8b8b8;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            border: 1px solid #3a3a3a;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            border-color: #c9514f;
+        }
+
+        .course-image {
+            position: relative;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #c9514f;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-content h4 {
+            color: #c9514f;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .course-content p {
+            color: #b8b8b8;
+        }
+
+        /* Scholarships & TESDA Section */
+        .scholarships {
+            padding: 4rem 5%;
+            background: #222222;
+        }
+
+        .scholarships-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .tesda-section {
+            background: #2a2a2a;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 1px solid #3a3a3a;
+        }
+
+        .tesda-section h3 {
+            color: #c9514f;
+            margin-bottom: 1rem;
+        }
+
+        .tesda-section p {
+            color: #b8b8b8;
+        }
+
+        .tesda-logo {
+            width: 150px;
+            height: 150px;
+            background: #c9514f;
+            border-radius: 12px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .accordion {
+            background: #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 1px solid #3a3a3a;
+        }
+
+        .accordion h4 {
+            background: #c9514f;
+            color: white;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .accordion-item {
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .accordion-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s;
+            color: #e8e8e8;
+        }
+
+        .accordion-header:hover {
+            background: #3a3a3a;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #b8b8b8;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+        }
+
+        .accordion-content ul, .accordion-content ol {
+            padding: 1rem 2rem;
+            margin: 0;
+        }
+
+        .accordion-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Facts Section */
+        .facts {
+            padding: 4rem 5%;
+            background: #c9514f;
+            color: white;
+            text-align: center;
+        }
+
+        .facts h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .fact-item {
+            padding: 2rem;
+        }
+
+        .fact-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .fact-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .about-accordion {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #3a3a3a;
+        }
+
+        .about-accordion h4 {
+            background: #a94442;
+            color: white;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .about-item {
+            border-bottom: 1px solid #3a3a3a;
+        }
+
+        .about-header {
+            padding: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #e8e8e8;
+            transition: background 0.3s;
+        }
+
+        .about-header:hover {
+            background: #3a3a3a;
+        }
+
+        .about-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: #b8b8b8;
+        }
+
+        .about-content.active {
+            max-height: 1000px;
+        }
+
+        .about-content p, .about-content ol {
+            padding: 1rem;
+            margin: 0;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 5%;
+            background: #222222;
+        }
+
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-container h2 {
+            color: #c9514f;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            background: #2a2a2a;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            border: 1px solid #3a3a3a;
+        }
+
+        .contact-card h3 {
+            color: #c9514f;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #b8b8b8;
+        }
+
+        .contact-logo {
+            width: 100px;
+            height: 100px;
+            background: #c9514f;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #b8b8b8;
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #3a3a3a;
+        }
+
+        footer a {
+            color: #c9514f;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #d4685f;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .banner-content h1 {
+                font-size: 2rem;
+            }
+
+            .scholarships-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2 {
+                font-size: 2rem;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c9514f;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background: #a94442;
+        }
